@@ -1,0 +1,16 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven3'
+    }
+
+    stages {
+        stage('Test and build JAR') {
+            steps {
+                bat 'mvn -B clean verify'
+                archiveArtifacts artifacts: 'target/release-api.jar', fingerprint: true
+            }
+        }
+    }
+}
